@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS Booking - Movie Tickets</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b0b12;
+      color: white;
+    }
+
+    header {
+      background: #151522;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff315c;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #ff315c;
+    }
+
+    .hero {
+      min-height: 430px;
+      padding: 80px 7%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, #08080d 15%, rgba(8,8,13,.75), rgba(8,8,13,.2)),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #ff315c;
+    }
+
+    .hero p {
+      color: #ddd;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      border: none;
+      background: #ff315c;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #e51f49;
+    }
+
+    .section {
+      padding: 45px 7%;
+    }
+
+    .section h2 {
+      margin-bottom: 25px;
+      font-size: 30px;
+    }
+
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 25px;
+    }
+
+    .movie {
+      background: #171722;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .movie:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(255,49,92,.2);
+    }
+
+    .movie img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      padding: 16px;
+    }
+
+    .movie-info h3 {
+      margin-bottom: 8px;
+    }
+
+    .movie-info p {
+      color: #aaa;
+      margin-bottom: 15px;
+    }
+
+    .booking {
+      display: none;
+      background: #151522;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    .booking h2 {
+      color: #ff315c;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #ddd;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      background: #0c0c14;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 6px;
+    }
+
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .seat {
+      height: 30px;
+      background: #30303d;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .seat:hover {
+      background: #ff315c;
+    }
+
+    .seat.selected {
+      background: #28d17c;
+    }
+
+    .screen {
+      text-align: center;
+      background: white;
+      color: #111;
+      padding: 7px;
+      border-radius: 50%;
+      margin: 20px auto;
+      width: 80%;
+      font-size: 13px;
+    }
+
+    .summary {
+      background: #0c0c14;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #151522;
+      color: #aaa;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .seats {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">DS Booking 🎬</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#booking">Book Tickets</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Book Your <span>Movie</span> Tickets</h1>
+      <p>
+        Discover the latest movies, choose your favorite seats,
+        and book your tickets easily with DS Booking.
+      </p>
+      <a href="#movies">
+        <button class="btn">Browse Movies</button>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="movies">
+    <h2>🎬 Now Showing</h2>
+
+    <div class="movies">
+
+      <div class="movie">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80">
+        <div class="movie-info">
+          <h3>Galaxy Warriors</h3>
+          <p>⭐ 8.7 | Action / Sci-Fi</p>
+          <button class="btn" onclick="openBooking('Galaxy Warriors')">
+            Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="movie">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80">
+        <div class="movie-info">
+          <h3>The Last Journey</h3>
+          <p>⭐ 8.2 | Adventure / Drama</p>
+          <button class="btn" onclick="openBooking('The Last Journey')">
+            Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="movie">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80">
+        <div class="movie-info">
+          <h3>Midnight Mystery</h3>
+          <p>⭐ 8.5 | Mystery / Thriller</p>
+          <button class="btn" onclick="openBooking('Midnight Mystery')">
+            Book Now
+          </button>
+        </div>
+      </div>
+
+      <div class="movie">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80">
+        <div class="movie-info">
+          <h3>Love in Paris</h3>
+          <p>⭐ 8.0 | Romance / Drama</p>
+          <button class="btn" onclick="openBooking('Love in Paris')">
+            Book Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+
+    <h2>🎟️ Book Your Tickets</h2>
+
+    <div class="summary">
+      <p><strong>Movie:</strong> <span id="selectedMovie">-</span></p>
+      <p><strong>Selected Seats:</strong> <span id="seatCount">0</span></p>
+      <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+    </div>
+
+    <label for="date">Select Date</label>
+    <select id="date">
+      <option>Today</option>
+      <option>Tomorrow</option>
+      <option>Day After Tomorrow</option>
+    </select>
+
+    <label for="time">Select Show Time</label>
+    <select id="time">
+      <option>10:00 AM</option>
+      <option>1:30 PM</option>
+      <option>4:30 PM</option>
+      <option>7:30 PM</option>
+      <option>10:00 PM</option>
+    </select>
+
+    <label>Select Seats</label>
+
+    <div class="screen">SCREEN</div>
+
+    <div class="seats" id="seats"></div>
+
+    <button class="btn" onclick="confirmBooking()">
+      Confirm Booking
+    </button>
+
+  </section>
+
+  <footer>
+    © 2026 DS Booking | Your Movie, Your Seat, Your Experience 🎬
+  </footer>
+
+  <script>
+    const ticketPrice = 200;
+    let selectedSeats = [];
+    let currentMovie = "";
+
+    function openBooking(movieName) {
+      currentMovie = movieName;
+      selectedSeats = [];
+
+      document.getElementById("selectedMovie").textContent = movieName;
+      document.getElementById("booking").style.display = "block";
+
+      createSeats();
+      updateSummary();
+
+      document.getElementById("booking").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    function createSeats() {
+      const seatsContainer = document.getElementById("seats");
+      seatsContainer.innerHTML = "";
+
+      for (let i = 1; i <= 48; i++) {
+        const seat = document.createElement("div");
+        seat.classList.add("seat");
+        seat.textContent = "";
+
+        seat.onclick = function () {
+          toggleSeat(i, seat);
+        };
+
+        seatsContainer.appendChild(seat);
+      }
+    }
+
+    function toggleSeat(seatNumber, seatElement) {
+      if (selectedSeats.includes(seatNumber)) {
+        selectedSeats = selectedSeats.filter(
+          seat => seat !== seatNumber
+        );
+
+        seatElement.classList.remove("selected");
+      } else {
+        selectedSeats.push(seatNumber);
+        seatElement.classList.add("selected");
+      }
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      document.getElementById("seatCount").textContent =
+        selectedSeats.length;
+
+      document.getElementById("total").textContent =
+        selectedSeats.length * ticketPrice;
+    }
+
+    function confirmBooking() {
+      if (selectedSeats.length === 0) {
+        alert("Please select at least one seat.");
+        return;
+      }
+
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+
+      alert(
+        "🎉 Booking Confirmed!\n\n" +
+        "Movie: " + currentMovie + "\n" +
+        "Date: " + date + "\n" +
+        "Time: " + time + "\n" +
+        "Seats: " + selectedSeats.join(", ") + "\n" +
+        "Total: ₹" + (selectedSeats.length * ticketPrice)
+      );
+    }
+  </script>
+
+</body>
+</html>
